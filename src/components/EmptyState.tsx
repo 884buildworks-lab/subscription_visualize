@@ -1,86 +1,78 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Icon from 'react-native-vector-icons/MaterialIcons';
 import { useAppTheme } from '../theme';
 
 interface Props {
-  icon?: string;
-  title?: string;
-  message?: string;
-  onAdd?: () => void;
+  onAdd: () => void;
 }
 
-export const EmptyState: React.FC<Props> = ({
-  icon = 'receipt-outline',
-  title = 'サブスクがありません',
-  message = '右上の＋ボタンからサブスクを追加してください',
-  onAdd,
-}) => {
+export default function EmptyState({ onAdd }: Props): React.JSX.Element {
   const theme = useAppTheme();
+  const { colors, typography, spacing, borderRadius } = theme;
+
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: spacing.xxxl,
+    },
+    iconContainer: {
+      width: 80,
+      height: 80,
+      borderRadius: 40,
+      backgroundColor: colors.surfaceVariant,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginBottom: spacing.xl,
+    },
+    title: {
+      ...typography.headingSmall,
+      color: colors.text,
+      marginBottom: spacing.sm,
+      textAlign: 'center',
+    },
+    subtitle: {
+      ...typography.bodyMedium,
+      color: colors.textSecondary,
+      textAlign: 'center',
+      marginBottom: spacing.xxl,
+      lineHeight: 22,
+    },
+    addButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: colors.primary,
+      paddingHorizontal: spacing.xxl,
+      paddingVertical: spacing.md,
+      borderRadius: borderRadius.full,
+      gap: spacing.sm,
+    },
+    addButtonText: {
+      ...typography.labelLarge,
+      color: '#FFFFFF',
+    },
+  });
 
   return (
-    <View
-      style={styles.container}
-      accessibilityRole="text"
-      accessibilityLabel={`${title}. ${message}`}
-    >
-      <Icon name={icon} size={64} color={theme.colors.textTertiary} />
-      <Text
-        style={[
-          theme.typography.headingSmall,
-          { color: theme.colors.text, marginTop: theme.spacing.lg },
-        ]}
-      >
-        {title}
+    <View style={styles.container}>
+      <View style={styles.iconContainer}>
+        <Icon name="inbox" size={40} color={colors.textTertiary} />
+      </View>
+      <Text style={styles.title}>サブスクリプションがありません</Text>
+      <Text style={styles.subtitle}>
+        月額・年額のサブスクリプションを{'\n'}追加して支出を管理しましょう
       </Text>
-      <Text
-        style={[
-          theme.typography.bodyMedium,
-          {
-            color: theme.colors.textSecondary,
-            textAlign: 'center',
-            marginTop: theme.spacing.sm,
-          },
-        ]}
-      >
-        {message}
-      </Text>
-      {onAdd && (
-        <TouchableOpacity
-          onPress={onAdd}
-          style={[
-            styles.addButton,
-            { backgroundColor: theme.colors.primary, borderRadius: theme.borderRadius.full },
-          ]}
-          accessibilityRole="button"
-          accessibilityLabel="サブスクを追加する"
-        >
-          <Icon name="add" size={20} color="#FFFFFF" />
-          <Text style={[theme.typography.labelLarge, { color: '#FFFFFF' }]}>
-            サブスクを追加
-          </Text>
-        </TouchableOpacity>
-      )}
+      <TouchableOpacity
+        style={styles.addButton}
+        onPress={onAdd}
+        accessibilityRole="button"
+        accessibilityLabel="サブスクリプションを追加"
+        accessibilityHint="新しいサブスクリプションを追加します">
+        <Icon name="add" size={20} color="#FFFFFF" />
+        <Text style={styles.addButtonText}>追加する</Text>
+      </TouchableOpacity>
     </View>
   );
-};
-
-export default EmptyState;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 40,
-    paddingVertical: 60,
-  },
-  addButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingHorizontal: 24,
-    paddingVertical: 14,
-    marginTop: 24,
-  },
-});
+}
