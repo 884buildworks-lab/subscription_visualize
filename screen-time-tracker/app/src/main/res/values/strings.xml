@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScreenTime</string>
+    <string name="widget_title">スクリーンタイム</string>
+    <string name="widget_updated_at">%1$s 更新</string>
+    <string name="widget_permission_needed">タップして権限を許可</string>
+</resources>
